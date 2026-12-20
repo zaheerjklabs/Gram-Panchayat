@@ -1,4 +1,10 @@
-const BASE_URL = import.meta.env.VITE_API_URL || ''
+const BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+
+export function assetUrl(path) {
+  if (!path) return ''
+  if (/^https?:\/\//i.test(path)) return path
+  return `${BASE_URL}${path.startsWith('/') ? '' : '/'}${path}`
+}
 
 export function getStoredToken() {
   try {

@@ -1,5 +1,6 @@
 import React from 'react'
 import { BookMarked, Feather, Sparkles, Compass } from 'lucide-react'
+import { assetUrl } from '../api/client'
 
 // Curated vibrant library cloth-bound book palettes (deep, readable, high-contrast with white ink)
 const BOOK_PALETTES = [
@@ -44,7 +45,7 @@ export function BookCover({ book, className = 'w-full h-44' }) {
   if (book?.cover_image_url) {
     return (
       <img
-        src={book.cover_image_url}
+        src={assetUrl(book.cover_image_url)}
         alt={book.title}
         className={`${className} object-cover rounded-xl border border-stone-200 dark:border-emerald-900/60`}
       />

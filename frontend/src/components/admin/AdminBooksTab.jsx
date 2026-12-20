@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react'
 import { Plus, Pencil, Trash2, QrCode, Printer, Search, X, Upload, Download, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { apiFetch } from '../../api/client'
+import { apiFetch, assetUrl } from '../../api/client'
 import { useApp } from '../../context/AppContext'
 import { StatusBadge } from '../StatusBadge'
 
@@ -315,7 +315,7 @@ export function AdminBooksTab({ categories, onChange }) {
                   <input type="file" accept="image/*" className="hidden" onChange={handleCoverUpload} />
                 </label>
                 {form.cover_image_url && (
-                  <img src={form.cover_image_url} alt="Cover preview" className="h-14 w-11 rounded object-cover border" />
+                  <img src={assetUrl(form.cover_image_url)} alt="Cover preview" className="h-14 w-11 rounded object-cover border" />
                 )}
               </div>
 
@@ -335,7 +335,7 @@ export function AdminBooksTab({ categories, onChange }) {
             <h3 className="font-extrabold text-lg">{qrPreviewBook.title}</h3>
             <p className="text-xs text-slate-500">{qrPreviewBook.author}</p>
             {qrPreviewBook.qr_image_url && (
-              <img src={qrPreviewBook.qr_image_url} alt="QR Code" className="w-52 h-52 mx-auto rounded-xl border bg-white p-2" />
+              <img src={assetUrl(qrPreviewBook.qr_image_url)} alt="QR Code" className="w-52 h-52 mx-auto rounded-xl border bg-white p-2" />
             )}
             <div className="font-mono font-extrabold text-emeraldgp-800 dark:text-emerald-300 text-lg">
               {qrPreviewBook.book_code}
@@ -350,7 +350,7 @@ export function AdminBooksTab({ categories, onChange }) {
               </Link>
               <div className="flex gap-2">
                 {qrPreviewBook.qr_image_url && (
-                  <a href={qrPreviewBook.qr_image_url} download={`${qrPreviewBook.book_code}_QR.png`} className="btn-primary flex-1">
+                  <a href={assetUrl(qrPreviewBook.qr_image_url)} download={`${qrPreviewBook.book_code}_QR.png`} className="btn-primary flex-1">
                     <Download className="w-4 h-4" /> Download PNG
                   </a>
                 )}
@@ -381,7 +381,7 @@ export function AdminBooksTab({ categories, onChange }) {
                     Panchayat Digital Library
                   </div>
                   {b.qr_image_url && (
-                    <img src={b.qr_image_url} alt={b.book_code} className="w-24 h-24 mx-auto my-1.5" />
+                    <img src={assetUrl(b.qr_image_url)} alt={b.book_code} className="w-24 h-24 mx-auto my-1.5" />
                   )}
                   <div className="font-mono font-extrabold text-xs text-emeraldgp-900">{b.book_code}</div>
                   <div className="font-bold text-[11px] leading-tight line-clamp-2 mt-0.5">{b.title}</div>

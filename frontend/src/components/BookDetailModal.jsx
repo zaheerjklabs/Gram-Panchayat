@@ -13,7 +13,7 @@ import {
   RotateCcw,
   CheckCircle2,
 } from 'lucide-react'
-import { apiFetch } from '../api/client'
+import { apiFetch, assetUrl } from '../api/client'
 import { useApp } from '../context/AppContext'
 import { getCategoryLabel } from '../i18n/translations'
 import { BookCover } from './BookCover'
@@ -120,7 +120,7 @@ export function BookDetailModal({ bookId, onClose, onStatusChange }) {
                 {book.qr_image_url && (
                   <div className="p-3 rounded-xl bg-stone-50 dark:bg-emerald-950/40 border border-stone-200 dark:border-emerald-900/60 space-y-2.5">
                     <div className="flex items-center gap-3">
-                      <img src={book.qr_image_url} alt="Book QR" className="w-16 h-16 rounded-lg bg-white p-1" />
+                      <img src={assetUrl(book.qr_image_url)} alt="Book QR" className="w-16 h-16 rounded-lg bg-white p-1" />
                       <div className="text-xs">
                         <div className="font-bold flex items-center gap-1 text-emeraldgp-800 dark:text-emerald-300">
                           <QrCode className="w-3.5 h-3.5" /> {book.book_code}
