@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+  }
+  html[dir="rtl"] body {
+    font-family: "Noto Nastaliq Urdu", "Plus Jakarta Sans", system-ui, sans-serif;
+    line-height: 1.9;
+  }
+}
+
+.card {
+  @apply bg-white dark:bg-[#14201a] border border-stone-200/80 dark:border-emerald-900/50 rounded-2xl shadow-sm;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-emeraldgp-800 hover:bg-emeraldgp-700 active:scale-[0.99] text-white font-semibold text-sm transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-slate-800 dark:text-emerald-100 border border-stone-200 dark:border-emerald-800/50 font-semibold text-sm transition;
+}
+
+.btn-amber {
+  @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm transition shadow-sm disabled:opacity-50;
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition;
+}
+
+.input-field {
+  @apply w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-emerald-800/70 bg-white dark:bg-[#0f1914] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emeraldgp-600 focus:border-emeraldgp-600 text-sm transition;
+}
+
+.label-text {
+  @apply block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-emerald-200/80 mb-1.5;
+}
+
+/* Smooth print styling for Printable QR Labels & Membership Card */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+    padding: 16px !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Nice scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 81, 50, 0.25);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.28);
+}
