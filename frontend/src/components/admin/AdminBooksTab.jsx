@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react'
 import { Plus, Pencil, Trash2, QrCode, Printer, Search, X, Upload, Download, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import QRCode from 'qrcode'
 import { apiFetch, assetUrl } from '../../api/client'
 import { useApp } from '../../context/AppContext'
 import { StatusBadge } from '../StatusBadge'
@@ -31,6 +32,27 @@ export function AdminBooksTab({ categories, onChange }) {
   const [selectedForPrint, setSelectedForPrint] = useState([])
   const [showPrintModal, setShowPrintModal] = useState(false)
   const [qrPreviewBook, setQrPreviewBook] = useState(null)
+  const [qrDataMap, setQrDataMap] = useState({})
+
+  const ensureQrUrl = useCallback(async (book) => {
+    if (!book || book.qr_image_url || qrDataMap[book.book_code]) return
+    const url = await QRCode.toDataURL(`${window.location.origin}/book/${book.book_code}`, {
+      width: 220,
+      margin: 2,
+      color: { dark: '#0F5132', light: '#FFFFFF' },
+    })
+    setQrDataMap((prev) => ({ ...prev, [book.book_code]: url }))
+  }, [qrDataMap])
+
+  useEffect(() => {
+    if (qrPreviewBook) ensureQrUrl(qrPreviewBook)
+  }, [qrPreviewBook, ensureQrUrl])
+
+  useEffect(() => {
+    if (!showPrintModal) return
+    const list = selectedForPrint.length ? books.filter((b) => selectedForPrint.includes(b.id)) : books
+    list.forEach((b) => ensureQrUrl(b))
+  }, [showPrintModal, selectedForPrint, books, ensureQrUrl])
 
   const loadBooks = useCallback(() => {
     setLoading(true)
@@ -334,8 +356,12 @@ export function AdminBooksTab({ categories, onChange }) {
           <div className="card p-6 max-w-sm w-full text-center space-y-4" onClick={(e) => e.stopPropagation()}>
             <h3 className="font-extrabold text-lg">{qrPreviewBook.title}</h3>
             <p className="text-xs text-slate-500">{qrPreviewBook.author}</p>
-            {qrPreviewBook.qr_image_url && (
-              <img src={assetUrl(qrPreviewBook.qr_image_url)} alt="QR Code" className="w-52 h-52 mx-auto rounded-xl border bg-white p-2" />
+            {(qrPreviewBook.qr_image_url || qrDataMap[qrPreviewBook.book_code]) && (
+              <img
+                src={assetUrl(qrPreviewBook.qr_image_url) || qrDataMap[qrPreviewBook.book_code]}
+                alt="QR Code"
+                className="w-52 h-52 mx-auto rounded-xl border bg-white p-2"
+              />
             )}
             <div className="font-mono font-extrabold text-emeraldgp-800 dark:text-emerald-300 text-lg">
               {qrPreviewBook.book_code}
@@ -349,8 +375,12 @@ export function AdminBooksTab({ categories, onChange }) {
                 <ExternalLink className="w-4 h-4" /> Open QR Borrow / Return Page
               </Link>
               <div className="flex gap-2">
-                {qrPreviewBook.qr_image_url && (
-                  <a href={assetUrl(qrPreviewBook.qr_image_url)} download={`${qrPreviewBook.book_code}_QR.png`} className="btn-primary flex-1">
+                {(qrPreviewBook.qr_image_url || qrDataMap[qrPreviewBook.book_code]) && (
+                  <a
+                    href={assetUrl(qrPreviewBook.qr_image_url) || qrDataMap[qrPreviewBook.book_code]}
+                    download={`${qrPreviewBook.book_code}_QR.png`}
+                    className="btn-primary flex-1"
+                  >
                     <Download className="w-4 h-4" /> Download PNG
                   </a>
                 )}
@@ -380,8 +410,12 @@ export function AdminBooksTab({ categories, onChange }) {
                   <div className="text-[9px] font-extrabold uppercase tracking-wider text-emeraldgp-800">
                     Panchayat Digital Library
                   </div>
-                  {b.qr_image_url && (
-                    <img src={assetUrl(b.qr_image_url)} alt={b.book_code} className="w-24 h-24 mx-auto my-1.5" />
+                  {(b.qr_image_url || qrDataMap[b.book_code]) && (
+                    <img
+                      src={assetUrl(b.qr_image_url) || qrDataMap[b.book_code]}
+                      alt={b.book_code}
+                      className="w-24 h-24 mx-auto my-1.5"
+                    />
                   )}
                   <div className="font-mono font-extrabold text-xs text-emeraldgp-900">{b.book_code}</div>
                   <div className="font-bold text-[11px] leading-tight line-clamp-2 mt-0.5">{b.title}</div>
